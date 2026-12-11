@@ -1,0 +1,162 @@
+/* --- Page setup --- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    min-width: 300px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    padding: 2rem;
+    text-align: center;
+}
+
+.logo {
+    max-width: 180px;
+    height: auto;
+    margin: 0 auto 1rem auto;
+}
+
+h1 {
+    color: #ec4a49;
+    font-size: 2rem;
+    margin: 0.5rem 0 1rem 0;
+}
+
+p {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* --- Input --- */
+input {
+    width: 80%;
+    max-width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 2px solid #63bcca;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+input:focus {
+    outline: none;
+    border-color: #ec4a49;
+}
+
+/* --- Button styles --- */
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #63bcca;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #ec4a49;
+}
+
+/* --- Honeycomb --- */
+.hex-container {
+    position: relative;
+    width: 240px;
+    height: 210px;
+    margin: 2rem auto;
+}
+
+.hex {
+    width: 70px;
+    height: 70px;
+    background-color: #63bcca;
+    clip-path: polygon(
+        50% 0%, 100% 25%, 100% 75%, 
+        50% 100%, 0% 75%, 0% 25%
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    position: absolute;
+}
+
+.hex span {
+    text-transform: uppercase;
+    font-weight: normal;
+    display: inline-block;
+}
+
+/* Letter colors based on hex type */
+.hex.blue span {
+    color: black;   /* side hexes */
+}
+
+.hex.red span {
+    color: white;   /* central hex */
+}
+
+/* Central hexagon */
+#hex-center {
+    background-color: #ec4a49;
+    top: 75px;
+    left: 90px;
+}
+
+/* Surrounding hexes perfectly spaced */
+#hex1 { top: 20px;   left: 53px; }
+#hex2 { top: 20px;   left: 127px; }
+#hex3 { top: 75px;  left: 15px; }
+#hex4 { top: 75px;  left: 165px; }
+#hex5 { top: 130px; left: 53px; }
+#hex6 { top: 130px; left: 127px; }
+
+/* Results (for later use) */
+#result {
+    margin-top: 1.5rem;
+    color: black;
+    text-align: left;
+    line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .hex-container {
+        width: 80vw;
+        height: calc(80vw * 0.875);
+        max-width: 240px;
+        max-height: 210px;
+    }
+    .hex {
+        width: 22%;
+        aspect-ratio: 1;
+        font-size: 5vw;
+    }
+
+    #hex-center { top: 60px; left: 70px; }
+    #hex1 { top: 10px; left: 40px; }
+    #hex2 { top: 10px; left: 100px; }
+    #hex3 { top: 60px; left: 10px; }
+    #hex4 { top: 60px; left: 130px; }
+    #hex5 { top: 110px; left: 40px; }
+    #hex6 { top: 110px; left: 100px; }
+}
+
+/* Tutis: en negreta i del color de l'hexàgon central */
+#result .tuti {
+    color: #ec4a49;
+}
