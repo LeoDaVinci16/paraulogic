@@ -70,27 +70,30 @@ button:hover {
     background: #ec4a49;
 }
 
-/* --- Honeycomb --- */
+/* --- Honeycomb ---
+   Tot es calcula a partir d'una sola mida (--s), així escala igual a l'ordinador
+   i al mòbil: 70px com a màxim, i més petit en pantalles estretes. */
 .hex-container {
+    --s: min(70px, calc((90vw - 100px) / 3.5));
     position: relative;
-    width: 240px;
-    height: 210px;
+    width: calc(var(--s) * 3.43);
+    height: calc(var(--s) * 3);
     margin: 2rem auto;
 }
 
 .hex {
-    width: 70px;
-    height: 70px;
+    width: var(--s);
+    height: var(--s);
     background-color: #63bcca;
     clip-path: polygon(
-        50% 0%, 100% 25%, 100% 75%, 
+        50% 0%, 100% 25%, 100% 75%,
         50% 100%, 0% 75%, 0% 25%
     );
     display: flex;
     justify-content: center;
     align-items: center;
     color: white;
-    font-size: 1.5rem;
+    font-size: calc(var(--s) * 0.34);
     font-weight: bold;
     position: absolute;
 }
@@ -113,47 +116,24 @@ button:hover {
 /* Central hexagon */
 #hex-center {
     background-color: #ec4a49;
-    top: 75px;
-    left: 90px;
+    top: calc(var(--s) * 1.07);
+    left: calc(var(--s) * 1.29);
 }
 
 /* Surrounding hexes perfectly spaced */
-#hex1 { top: 20px;   left: 53px; }
-#hex2 { top: 20px;   left: 127px; }
-#hex3 { top: 75px;  left: 15px; }
-#hex4 { top: 75px;  left: 165px; }
-#hex5 { top: 130px; left: 53px; }
-#hex6 { top: 130px; left: 127px; }
+#hex1 { top: calc(var(--s) * 0.29); left: calc(var(--s) * 0.76); }
+#hex2 { top: calc(var(--s) * 0.29); left: calc(var(--s) * 1.81); }
+#hex3 { top: calc(var(--s) * 1.07); left: calc(var(--s) * 0.21); }
+#hex4 { top: calc(var(--s) * 1.07); left: calc(var(--s) * 2.36); }
+#hex5 { top: calc(var(--s) * 1.86); left: calc(var(--s) * 0.76); }
+#hex6 { top: calc(var(--s) * 1.86); left: calc(var(--s) * 1.81); }
 
-/* Results (for later use) */
+/* Results */
 #result {
     margin-top: 1.5rem;
     color: black;
     text-align: left;
     line-height: 1.5;
-}
-
-/* Responsive */
-@media (max-width: 600px) {
-    .hex-container {
-        width: 80vw;
-        height: calc(80vw * 0.875);
-        max-width: 240px;
-        max-height: 210px;
-    }
-    .hex {
-        width: 22%;
-        aspect-ratio: 1;
-        font-size: 5vw;
-    }
-
-    #hex-center { top: 60px; left: 70px; }
-    #hex1 { top: 10px; left: 40px; }
-    #hex2 { top: 10px; left: 100px; }
-    #hex3 { top: 60px; left: 10px; }
-    #hex4 { top: 60px; left: 130px; }
-    #hex5 { top: 110px; left: 40px; }
-    #hex6 { top: 110px; left: 100px; }
 }
 
 /* Tutis: en negreta i del color de l'hexàgon central */
